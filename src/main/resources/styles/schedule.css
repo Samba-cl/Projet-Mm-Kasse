@@ -1,0 +1,250 @@
+.schedule-view {
+    -fx-background-color: #f7f5fc;
+}
+
+.schedule-view .schedule-scroll,
+.schedule-view .schedule-scroll > .viewport,
+.schedule-view .schedule-scroll > .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.schedule-content {
+    -fx-padding: 18 20 22 20;
+}
+
+.schedule-heading {
+    -fx-background-color: linear-gradient(to right, #ede6ff, #f7f2ff 64%, #eef2ff);
+    -fx-background-radius: 18;
+    -fx-border-color: #ddd2f6;
+    -fx-border-radius: 18;
+    -fx-padding: 16 20;
+}
+
+.schedule-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #20183d;
+}
+
+.schedule-muted,
+.schedule-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #564d69;
+}
+
+.schedule-controls {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #e4dcf2;
+    -fx-border-radius: 14;
+    -fx-padding: 12 14;
+}
+
+.schedule-toolbar {
+    -fx-alignment: center-left;
+}
+
+.schedule-week-range {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #292044;
+}
+
+.schedule-filter-label,
+.schedule-badge {
+    -fx-font-weight: bold;
+    -fx-text-fill: #45347c;
+}
+
+.schedule-badge {
+    -fx-background-color: #efe8fc;
+    -fx-background-radius: 10;
+    -fx-padding: 5 9;
+}
+
+.schedule-view .schedule-button {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #d9cdec;
+    -fx-border-radius: 10;
+    -fx-padding: 6 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #49378c;
+    -fx-cursor: hand;
+}
+
+.schedule-view .schedule-button:hover,
+.schedule-view .schedule-button:focused {
+    -fx-background-color: #f4edff;
+    -fx-border-color: #7660bd;
+}
+
+.schedule-view .schedule-cohort {
+    -fx-background-color: #fbf9ff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #d9cdec;
+    -fx-border-radius: 10;
+    -fx-min-height: 32;
+}
+
+.schedule-view .schedule-cohort:hover,
+.schedule-view .schedule-cohort:focused {
+    -fx-border-color: #7660bd;
+}
+
+.schedule-view .schedule-primary {
+    -fx-background-color: linear-gradient(to right, #6047b7, #4b3599);
+    -fx-border-color: #4b3599;
+    -fx-text-fill: #ffffff;
+}
+
+.schedule-view .schedule-primary:hover,
+.schedule-view .schedule-primary:focused {
+    -fx-background-color: #432e8d;
+    -fx-border-color: #302061;
+}
+
+.schedule-grid {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #e4dcf2;
+    -fx-border-radius: 14;
+    -fx-padding: 8;
+}
+
+.schedule-day-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #e4dcf2;
+    -fx-border-radius: 14;
+    -fx-padding: 8;
+}
+
+.schedule-day-header,
+.schedule-hours-heading {
+    -fx-background-color: linear-gradient(to bottom right, #eee7fb, #f7f3fe);
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+    -fx-min-height: 74;
+    -fx-padding: 7 4;
+}
+
+.schedule-day-current {
+    -fx-background-color: linear-gradient(to bottom right, #6048b4, #483191);
+}
+
+.schedule-day-name,
+.schedule-hours-heading {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-text-fill: #36265f;
+}
+
+.schedule-day-date {
+    -fx-font-size: 12px;
+    -fx-text-fill: #594b73;
+}
+
+.schedule-day-current .schedule-day-name,
+.schedule-day-current .schedule-day-date {
+    -fx-text-fill: #ffffff;
+}
+
+.schedule-today-marker {
+    -fx-background-color: #f4ecff;
+    -fx-background-radius: 9;
+    -fx-padding: 2 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #483191;
+}
+
+.schedule-hour,
+.schedule-view .schedule-empty-slot {
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.schedule-hour {
+    -fx-background-color: #f0eaf9;
+    -fx-font-weight: bold;
+    -fx-text-fill: #45347c;
+}
+
+.schedule-view .schedule-empty-slot {
+    -fx-background-color: #fbfaff;
+    -fx-border-color: #e7dff4;
+    -fx-min-height: 81;
+    -fx-font-size: 19px;
+    -fx-text-fill: #654eaa;
+    -fx-padding: 7;
+    -fx-cursor: hand;
+}
+
+.schedule-view .schedule-empty-slot:hover,
+.schedule-view .schedule-empty-slot:focused {
+    -fx-background-color: #f0e7fd;
+    -fx-border-color: #8068be;
+}
+
+.schedule-view .schedule-empty-slot:disabled {
+    -fx-opacity: 0.55;
+}
+
+.schedule-empty-day {
+    -fx-background-color: #f8f6fc;
+    -fx-background-radius: 9;
+    -fx-alignment: center;
+    -fx-padding: 13 8;
+    -fx-text-fill: #564d69;
+}
+
+.schedule-view .schedule-event {
+    -fx-background-color: linear-gradient(to bottom right, #eae0fb, #f8f4ff);
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1d4f7 #e1d4f7 #e1d4f7 #7758c5;
+    -fx-border-width: 1 1 1 3;
+    -fx-border-radius: 10;
+}
+
+.schedule-view .schedule-grid-event {
+    -fx-min-height: 81;
+    -fx-pref-height: 81;
+    -fx-padding: 7;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+
+.schedule-view .schedule-grid-event:hover,
+.schedule-view .schedule-grid-event:focused {
+    -fx-background-color: #e8dcf9;
+    -fx-border-color: #7758c5;
+}
+
+.schedule-view .schedule-student-event {
+    -fx-padding: 10;
+}
+
+.schedule-time {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-padding: 3 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #45347c;
+}
+
+.schedule-subject {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #23183f;
+}

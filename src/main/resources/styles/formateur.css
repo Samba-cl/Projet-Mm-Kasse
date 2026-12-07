@@ -1,0 +1,149 @@
+.trainer-scroll,
+.trainer-scroll > .viewport,
+.trainer-scroll > .corner,
+.trainer-page {
+    -fx-background-color: #f8f6fc;
+    -fx-background-insets: 0;
+}
+
+.trainer-scroll { -fx-padding: 0; }
+.trainer-page { -fx-padding: 22 24 28; }
+
+.trainer-standalone {
+    -fx-background-color: linear-gradient(to right, #ffffff, #f0e8fc);
+    -fx-padding: 12 24;
+}
+
+.trainer-brand {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #493592;
+}
+
+.trainer-hero {
+    -fx-background-color: linear-gradient(to right, #48318c, #6047af 62%, #7057bc);
+    -fx-background-radius: 20;
+    -fx-padding: 24;
+}
+
+.trainer-title {
+    -fx-font-size: 29px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.trainer-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #ffffff;
+}
+
+.trainer-panel,
+.trainer-filters,
+.trainer-list-card,
+.trainer-metric,
+.trainer-empty {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff 40%, #f5effc);
+    -fx-background-radius: 15;
+    -fx-border-color: #e0d5ef;
+    -fx-border-radius: 15;
+}
+
+.trainer-panel { -fx-padding: 18; }
+.trainer-filters, .trainer-list-card { -fx-padding: 13 16; }
+.trainer-metric { -fx-padding: 15; }
+
+.trainer-section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2b2048;
+}
+
+.trainer-caption, .trainer-count {
+    -fx-font-size: 13px;
+    -fx-text-fill: #554a69;
+}
+
+.trainer-count { -fx-font-weight: bold; }
+
+.trainer-icon {
+    -fx-alignment: center;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-background-color: #ede4fa;
+    -fx-background-radius: 12;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 20px;
+    -fx-text-fill: #50399a;
+}
+
+.trainer-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #352163;
+}
+
+.trainer-badge {
+    -fx-background-color: #ede5fa;
+    -fx-background-radius: 18;
+    -fx-padding: 6 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c367e;
+}
+
+.trainer-empty {
+    -fx-alignment: center;
+    -fx-text-fill: #554a69;
+    -fx-padding: 25 16;
+}
+
+.trainer-page .trainer-avatar {
+    -fx-min-width: 64;
+    -fx-min-height: 64;
+    -fx-alignment: center;
+    -fx-background-color: linear-gradient(to bottom right, #e9ddfb, #d9c9f5);
+    -fx-background-radius: 32;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4b358a;
+}
+
+.trainer-avatar-panel { -fx-alignment: center; }
+.trainer-avatar-panel .label { -fx-text-alignment: center; }
+
+.trainer-page .trainer-security > .title {
+    -fx-background-color: #eee6fa;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-padding: 13 16;
+}
+
+.trainer-page .trainer-security:expanded > .title { -fx-background-radius: 14 14 0 0; }
+.trainer-page .trainer-security:focused > .title { -fx-background-color: #e3d6f6; }
+.trainer-page .trainer-security > .title > .arrow-button > .arrow { -fx-background-color: #50399a; }
+
+.trainer-page .trainer-security {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2b2048;
+}
+
+.trainer-page .trainer-security > .content {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0 0 14 14;
+    -fx-border-color: #e0d5ef;
+    -fx-border-radius: 0 0 14 14;
+    -fx-padding: 16;
+}
+
+.trainer-page .trainer-security .text-field { -fx-font-weight: normal; }
+
+.trainer-page .trainer-reveal {
+    -fx-background-color: #eee6fa;
+    -fx-background-radius: 10;
+    -fx-min-height: 36;
+    -fx-min-width: 82;
+    -fx-text-fill: #4b358a;
+}
+
+.trainer-page .trainer-reveal:hover,
+.trainer-page .trainer-reveal:focused { -fx-background-color: #e3d6f6; }

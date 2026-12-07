@@ -1,0 +1,15 @@
+# Copier ce fichier en "mail.properties" (même dossier, racine du projet) et le remplir.
+# mail.properties est exclu de Git : ne jamais le partager.
+# Les variables d'environnement du même nom ont la priorité sur ce fichier.
+
+# Adresse Gmail qui envoie les e-mails
+EDU_MAIL_USERNAME=votre-adresse@gmail.com
+# Mot de passe d'application Google (16 caractères), PAS le mot de passe du compte
+EDU_MAIL_PASSWORD=abcdabcdabcdabcd
+# Destinataire du rapport Excel des paiements
+EDU_MAIL_ADMIN=admin@exemple.com
+
+# Facultatif
+EDU_MAIL_SENDER_NAME=EduManager
+EDU_MAIL_HOST=smtp.gmail.com
+EDU_MAIL_PORT=587

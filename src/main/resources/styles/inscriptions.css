@@ -1,0 +1,95 @@
+.inscriptions-workspace {
+    -fx-background-color: #fcfbff;
+}
+
+.inscriptions-workspace .inscriptions-mark {
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-background-color: #5141ad;
+    -fx-background-radius: 12;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.inscriptions-workspace .inscriptions-brand {
+    -fx-text-fill: #211b34;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.inscriptions-workspace .inscriptions-title {
+    -fx-text-fill: #211b34;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.inscriptions-workspace .inscriptions-card-title {
+    -fx-text-fill: #211b34;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.inscriptions-workspace .inscriptions-muted {
+    -fx-text-fill: #5d566d;
+    -fx-font-size: 13px;
+}
+
+.inscriptions-workspace .inscriptions-overview,
+.inscriptions-workspace .inscriptions-overview > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.inscriptions-workspace .inscriptions-module .button {
+    -fx-background-color: #f1ebfc;
+    -fx-background-radius: 22;
+    -fx-background-insets: 0;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-padding: 7 13;
+    -fx-text-fill: #3f307e;
+    -fx-font-weight: bold;
+}
+
+.inscriptions-workspace .inscriptions-module .button:hover {
+    -fx-background-color: #e9e1ff;
+}
+
+.inscriptions-workspace .inscriptions-module .button:focused {
+    -fx-border-color: #5141ad;
+}
+
+.inscriptions-workspace .inscriptions-module .button.inscriptions-shortcut {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff 15%, #ece2fa);
+    -fx-background-radius: 18;
+    -fx-border-color: #ddd7e9;
+    -fx-border-radius: 18;
+    -fx-padding: 14 18;
+}
+
+.inscriptions-workspace .inscriptions-module .button.inscriptions-shortcut:hover,
+.inscriptions-workspace .inscriptions-module .button.inscriptions-shortcut:focused {
+    -fx-background-color: linear-gradient(to bottom right, #fcfaff, #e8daf9);
+    -fx-border-color: #9283c2;
+}
+
+.inscriptions-workspace .inscriptions-module .text-field,
+.inscriptions-workspace .inscriptions-module .combo-box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-prompt-text-fill: #5d566d;
+}
+
+.inscriptions-workspace .inscriptions-module .combo-box > .list-cell {
+    -fx-text-fill: #211b34;
+}
+
+.inscriptions-workspace .inscriptions-module .titled-pane > .title {
+    -fx-background-color: #f1ebfc;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: #ddd7e9;
+    -fx-border-radius: 12 12 0 0;
+    -fx-text-fill: #3f307e;
+}

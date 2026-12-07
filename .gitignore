@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+*.iml
+.env
+application-local.properties
+*.log
+mail.properties
+paytech.properties

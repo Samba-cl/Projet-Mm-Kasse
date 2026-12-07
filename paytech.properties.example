@@ -1,0 +1,17 @@
+# Configuration PayTech EduManage
+# Copier ce fichier en "paytech.properties" (à la racine du projet) et le remplir.
+# paytech.properties est exclu de Git : ne jamais le partager.
+
+# Clés API : tableau de bord PayTech > Paramètres > API
+PAYTECH_API_KEY=
+PAYTECH_API_SECRET=
+
+# test : PayTech débite seulement 100 à 150 FCFA, quel que soit le montant
+# prod : montant réel (le compte doit être activé pour la production par PayTech)
+PAYTECH_ENV=test
+
+# Facultatif : pages où PayTech renvoie le candidat après paiement / annulation (HTTPS)
+PAYTECH_SUCCESS_URL=
+PAYTECH_CANCEL_URL=
+# Facultatif : notification serveur (HTTPS) — inutile, l'application vérifie elle-même le statut
+PAYTECH_IPN_URL=

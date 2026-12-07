@@ -1,0 +1,206 @@
+.public-form {
+    -form-ink: #211b34;
+    -form-muted: #5d566d;
+    -form-primary: #5141ad;
+    -form-outline: #ddd7e9;
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f7f3ff;
+}
+
+.public-form .form-toolbar-band {
+    -fx-background-color: linear-gradient(to right, #ffffff, #faf7ff 46%, #eee5fb);
+    -fx-border-color: -form-outline;
+    -fx-border-width: 0 0 1 0;
+}
+
+.public-form .form-toolbar {
+    -fx-padding: 14 38;
+}
+
+.public-form .form-brand-mark {
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-background-color: -form-primary;
+    -fx-background-radius: 12;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.public-form .form-brand-name {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -form-ink;
+}
+
+.public-form .form-scroll,
+.public-form .form-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.public-form .form-body {
+    -fx-background-color: #eee6f9;
+}
+
+.public-form .form-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff 45%, #f4effc);
+    -fx-background-radius: 26;
+    -fx-border-color: -form-outline;
+    -fx-border-radius: 26;
+    -fx-effect: dropshadow(gaussian, #39256720, 28, 0.08, 0, 9);
+    -fx-padding: 30 34;
+}
+
+.public-form .form-photo {
+    -fx-background-image: url("../images/candidature-cours-v2.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.public-form .form-gradient {
+    -fx-background-color: linear-gradient(to right, #5141ad20 0%, #765db62e 26%,
+        #d5c4ec80 43%, #eee6f9ec 58%, #eee6f9 64%, #f7f2ff 100%);
+}
+
+.public-form .form-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -form-ink;
+}
+
+.public-form .form-description {
+    -fx-font-size: 15px;
+    -fx-line-spacing: 2px;
+    -fx-text-fill: -form-muted;
+}
+
+.public-form .form-note {
+    -fx-font-size: 13px;
+    -fx-text-fill: -form-muted;
+}
+
+.public-form .form-caption {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -form-ink;
+}
+
+.public-form .form-input {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: #a89eb9;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-min-height: 46;
+    -fx-padding: 0 13;
+    -fx-text-fill: -form-ink;
+    -fx-prompt-text-fill: -form-muted;
+    -fx-highlight-fill: -form-primary;
+    -fx-highlight-text-fill: white;
+}
+
+/* Place réservée à droite pour l'œil du mot de passe */
+.public-form .form-password-input {
+    -fx-padding: 0 46 0 13;
+}
+
+.public-form .form-eye {
+    -fx-background-color: transparent;
+    -fx-background-radius: 16;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.public-form .form-eye:hover {
+    -fx-background-color: #ece6fa;
+}
+
+.public-form .form-eye-icon {
+    -fx-fill: -form-muted;
+}
+
+.public-form .form-eye:hover .form-eye-icon {
+    -fx-fill: -form-primary;
+}
+
+.public-form .form-link {
+    -fx-text-fill: -form-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.public-form .form-link:hover {
+    -fx-underline: true;
+}
+
+.public-form .form-link:visited {
+    -fx-text-fill: -form-primary;
+}
+
+.public-form .form-input:hover {
+    -fx-border-color: -form-muted;
+}
+
+.public-form .form-input:focused {
+    -fx-background-color: #f7f3ff;
+    -fx-border-color: -form-primary;
+    -fx-effect: dropshadow(gaussian, #5141ad66, 5, 0.4, 0, 0);
+}
+
+.public-form .combo-box.form-input {
+    -fx-padding: 0 5 0 0;
+}
+
+.public-form .combo-box.form-input > .list-cell {
+    -fx-padding: 0 0 0 13;
+    -fx-text-fill: -form-ink;
+}
+
+.public-form .combo-box.form-input > .list-cell:empty {
+    -fx-text-fill: -form-muted;
+}
+
+.public-form .form-submit,
+.public-form .form-back {
+    -fx-background-radius: 24;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.public-form .form-submit {
+    -fx-background-color: -form-primary;
+    -fx-min-height: 44;
+    -fx-padding: 9 19;
+    -fx-text-fill: white;
+}
+
+.public-form .form-submit:hover { -fx-background-color: #453597; }
+.public-form .form-submit:pressed { -fx-background-color: #38297f; }
+
+.public-form .form-back {
+    -fx-background-color: transparent;
+    -fx-border-color: #877cad;
+    -fx-padding: 9 17;
+    -fx-text-fill: -form-primary;
+}
+
+.public-form .form-back:hover { -fx-background-color: #eae4ff; }
+.public-form .form-back:pressed { -fx-background-color: #ddd4fa; }
+
+.public-form .form-submit:focused,
+.public-form .form-back:focused {
+    -fx-border-color: #312268;
+    -fx-effect: dropshadow(gaussian, #5141ad55, 5, 0.4, 0, 0);
+}

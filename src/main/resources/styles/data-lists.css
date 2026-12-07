@@ -1,0 +1,256 @@
+.table-view, .tree-table-view, .list-view, .tree-view {
+    -fx-control-inner-background: #ffffff;
+    -fx-control-inner-background-alt: #faf8fe;
+    -fx-selection-bar: #e9e1ff;
+    -fx-selection-bar-non-focused: #f0eafb;
+    -fx-selection-bar-text: #251d3c;
+    -fx-cell-focus-inner-border: #7662c1;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-border-color: #ddd7e9;
+    -fx-padding: 0;
+}
+
+.table-view:focused, .tree-table-view:focused, .list-view:focused, .tree-view:focused {
+    -fx-border-color: #9d8bcf;
+}
+
+.table-view, .tree-table-view {
+    -fx-table-cell-border-color: #eee9f4;
+    -fx-table-header-border-color: #e3daf2;
+}
+
+.table-view .column-header-background, .tree-table-view .column-header-background {
+    -fx-background-color: #f1ebfc;
+    -fx-background-insets: 0;
+    -fx-background-radius: 13 13 0 0;
+}
+
+.table-view .column-header, .tree-table-view .column-header,
+.table-view .filler, .tree-table-view .filler,
+.table-view .show-hide-columns-button, .tree-table-view .show-hide-columns-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #e3daf2;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 40;
+}
+
+.table-view .column-header .label, .tree-table-view .column-header .label {
+    -fx-text-fill: #3f307e;
+    -fx-alignment: center-left;
+    -fx-padding: 0 10;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .arrow, .tree-table-view .column-header .arrow {
+    -fx-background-color: #5141ad;
+}
+
+.table-view .table-cell, .tree-table-view .tree-table-cell {
+    -fx-padding: 6 10;
+    -fx-border-color: transparent;
+    -fx-cell-size: 42;
+}
+
+.table-view .table-row-cell:empty, .tree-table-view .tree-table-row-cell:empty,
+.list-view .list-cell:empty, .tree-view .tree-cell:empty {
+    -fx-background: #ffffff;
+    -fx-background-color: #ffffff;
+}
+
+.table-view .table-row-cell:filled:hover, .tree-table-view .tree-table-row-cell:filled:hover,
+.list-view .list-cell:filled:hover, .tree-view .tree-cell:filled:hover {
+    -fx-background: #f5effd;
+}
+
+.table-view .table-row-cell:filled:selected, .tree-table-view .tree-table-row-cell:filled:selected,
+.list-view .list-cell:filled:selected, .tree-view .tree-cell:filled:selected {
+    -fx-background: -fx-selection-bar-non-focused;
+}
+
+.table-view:focused .table-row-cell:filled:selected, .tree-table-view:focused .tree-table-row-cell:filled:selected,
+.list-view:focused .list-cell:filled:selected, .tree-view:focused .tree-cell:filled:selected {
+    -fx-background: -fx-selection-bar;
+}
+
+.list-view .list-cell:filled, .tree-view .tree-cell:filled {
+    -fx-padding: 8 12;
+}
+
+.table-view .placeholder .label, .tree-table-view .placeholder .label,
+.list-view .placeholder .label {
+    -fx-text-fill: #5d566d;
+    -fx-wrap-text: true;
+    -fx-padding: 14;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.combo-box-popup > .list-view .list-cell:filled {
+    -fx-padding: 6 10;
+}
+
+.course-list .course-name {
+    -fx-text-fill: #211b34;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.course-list .course-description { -fx-text-fill: #5d566d; }
+
+.course-list .course-download {
+    -fx-background-color: #e9e1ff;
+    -fx-background-radius: 22;
+    -fx-text-fill: #3f307e;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12;
+}
+
+.course-list .course-download:hover { -fx-background-color: #ded3f8; }
+
+.internal-list-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff 20%, #f2ebfc);
+    -fx-background-radius: 14;
+    -fx-border-color: #ddd7e9;
+    -fx-border-radius: 14;
+}
+
+.internal-list-empty {
+    -fx-text-fill: #5d566d;
+    -fx-font-size: 13px;
+    -fx-padding: 26 0;
+}
+
+.catalog-page {
+    -fx-padding: 24;
+    -fx-background-color: #fcfbff;
+}
+
+.catalog-page .catalog-title {
+    -fx-text-fill: #211b34;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.catalog-page .catalog-surface {
+    -fx-background-color: linear-gradient(to right, #ffffff, #f3edfb);
+    -fx-background-radius: 18;
+    -fx-border-color: #ddd7e9;
+    -fx-border-radius: 18;
+}
+
+.catalog-page .catalog-toolbar {
+    -fx-padding: 14;
+}
+
+.catalog-page .button {
+    -fx-background-color: #f1ebfc;
+    -fx-background-radius: 22;
+    -fx-background-insets: 0;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-text-fill: #3f307e;
+    -fx-font-weight: bold;
+    -fx-padding: 7 13;
+    -fx-cursor: hand;
+}
+
+.catalog-page .button:hover { -fx-background-color: #e9e1ff; }
+.catalog-page .button:focused { -fx-border-color: #7662c1; }
+.catalog-page .button:disabled { -fx-opacity: 0.55; }
+
+.catalog-page .button.catalog-primary {
+    -fx-background-color: #5141ad;
+    -fx-text-fill: white;
+}
+
+.catalog-page .button.catalog-primary:hover { -fx-background-color: #453597; }
+.catalog-page .button.catalog-danger { -fx-text-fill: #a12b46; }
+
+.catalog-page .text-field {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: #b8aec9;
+    -fx-border-radius: 12;
+    -fx-padding: 8 12;
+    -fx-prompt-text-fill: #5d566d;
+}
+
+.catalog-page .text-field:focused { -fx-border-color: #5141ad; }
+
+.catalog-page .catalog-count {
+    -fx-text-fill: #5d566d;
+    -fx-padding: 10 14;
+}
+
+.catalog-page .table-view {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-width: 1 0 1 0;
+}
+
+.catalog-page .table-view .column-header-background { -fx-background-radius: 0; }
+.catalog-page .catalog-key-column.table-cell { -fx-font-weight: bold; }
+
+.catalog-page .catalog-chip {
+    -fx-background-color: #e9e1ff;
+    -fx-background-radius: 16;
+    -fx-padding: 4 9;
+    -fx-text-fill: #3f307e;
+    -fx-font-weight: bold;
+}
+
+.candidatures-table .candidature-actions-column.column-header .label {
+    -fx-alignment: center-right;
+}
+
+.candidatures-table .candidature-actions .button.candidature-action {
+    -fx-min-width: 30;
+    -fx-pref-width: 30;
+    -fx-max-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+    -fx-max-height: 30;
+    -fx-background-color: #eee7fb;
+    -fx-background-radius: 16;
+    -fx-background-insets: 0;
+    -fx-border-radius: 16;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-font-family: "Segoe UI Symbol";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-text-fill: #3f307e;
+    -fx-cursor: hand;
+}
+
+.candidatures-table .candidature-actions .button.candidature-approve {
+    -fx-background-color: #e0f4e8;
+    -fx-text-fill: #16623d;
+}
+
+.candidatures-table .candidature-actions .button.candidature-reject {
+    -fx-background-color: #fbe6eb;
+    -fx-text-fill: #a12b46;
+}
+
+.candidatures-table .candidature-actions .button.candidature-action:hover {
+    -fx-border-color: #9283c2;
+}
+
+.candidatures-table .candidature-actions .button.candidature-action:focused {
+    -fx-border-color: #6b55b9;
+}
+
+.candidatures-table .candidature-actions .button.candidature-action:disabled {
+    -fx-opacity: 0.4;
+}

@@ -1,0 +1,205 @@
+@startuml diagramme_classes
+' Diagramme de classes EduManager - base de données "edumanage"
+' Source : database/schema_complet.sql
+' Les clés étrangères sont représentées par les associations.
+title EduManager - Diagramme de classes
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #3B5B8C
+  ArrowColor #3B5B8C
+  HeaderBackgroundColor #DCE6F5
+}
+hide empty members
+left to right direction
+
+' ======================= Énumérations =======================
+enum Role <<enumeration>> {
+  ADMINISTRATEUR
+  GESTIONNAIRE_INSCRIPTIONS
+  DIRECTEUR_PEDAGOGIQUE
+  FORMATEUR
+  APPRENANT
+  COMPTABLE
+}
+
+enum Genre <<enumeration>> {
+  FEMME
+  HOMME
+}
+
+enum StatutInscription <<enumeration>> {
+  EN_ATTENTE
+  VALIDEE
+  REJETEE
+  PAYEE
+  TRANSMISE
+  INSCRITE
+}
+
+enum TypePaiement <<enumeration>> {
+  SCOLARITE
+  INSCRIPTION
+  OBLIGATION
+  TRANSACTION
+}
+
+enum StatutJustificatif <<enumeration>> {
+  EN_ATTENTE
+  ACCEPTEE
+  REFUSEE
+}
+
+' ======================= Classes =======================
+class Utilisateur {
+  - id : int
+  - username : String
+  - passwordHash : String
+  - nom : String
+  - prenom : String
+  - genre : Genre
+  - email : String
+  - telephone : String
+  - role : Role
+  - actif : boolean
+}
+
+class Formation {
+  - id : int
+  - nom : String
+  - description : String
+  - dureeHeures : double
+  - prix : double
+  - capacite : Integer
+}
+
+class Formateur {
+  - id : int
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - specialite : String
+}
+
+class Cohorte {
+  - id : int
+  - nom : String
+  - dateDebut : Date
+  - dateFin : Date
+}
+
+class Matiere {
+  - id : int
+  - nom : String
+  - description : String
+  - coefficient : double
+}
+
+class Apprenant {
+  - id : int
+  - matricule : String
+  - nom : String
+  - prenom : String
+  - email : String
+  - telephone : String
+  - releveSignataire : String
+  - releveSigneLe : DateTime
+}
+
+class Inscription {
+  - idInscription : int
+  - statut : StatutInscription
+  - montantAPayer : double
+  - dateCandidature : DateTime
+  - dateDecision : DateTime
+  - motifRejet : String
+  - transmisAdminLe : DateTime
+  - finaliseLe : DateTime
+}
+
+class Seance {
+  - id : int
+  - dateSession : Date
+  - heureDebut : Time
+  - heureFin : Time
+  - sujet : String
+  - description : String
+  - supportTitre : String
+  - supportDescription : String
+  - supportNomFichier : String
+  - supportChemin : String
+  - supportTaille : long
+  - supportDateDepot : DateTime
+}
+
+class Presence {
+  - id : int
+  - datePresence : Date
+  - present : boolean
+  - justifMotif : String
+  - justifNomFichier : String
+  - justifChemin : String
+  - justifStatut : StatutJustificatif
+  - justifDateEnvoi : DateTime
+  - justifDateTraitement : DateTime
+}
+
+class Note {
+  - id : int
+  - matiere : String
+  - note : double
+  - coefficient : double
+}
+
+class Paiement {
+  - id : int
+  - typePaiement : TypePaiement
+  - montantDu : double
+  - montantPaye : double
+  - datePaiement : DateTime
+  - modePaiement : String
+  - reference : String
+  - devise : String
+  - statut : String
+  - dateCreation : DateTime
+  - dateConfirmation : DateTime
+}
+
+class Certificat {
+  - id : int
+  - dateGeneration : Date
+  - numero : String
+}
+
+' ======================= Associations =======================
+Formation "1" -- "0..*" Cohorte : est organisée en >
+Formateur "1" -- "0..*" Cohorte : encadre >
+Cohorte "1" *-- "0..*" Matiere : comporte >
+Formateur "0..1" -- "0..*" Matiere : enseigne >
+
+Cohorte "0..1" o-- "0..*" Apprenant : regroupe >
+Formation "0..1" -- "0..*" Apprenant : choisit <
+Apprenant "1" -- "0..1" Inscription : possède >
+Utilisateur "0..1" -- "0..*" Inscription : traite / transmet >
+
+Cohorte "1" *-- "0..*" Seance : planifie >
+Matiere "0..1" -- "0..*" Seance : concerne <
+Formateur "0..1" -- "0..*" Seance : anime >
+
+Seance "0..1" -- "0..*" Presence
+Apprenant "0..1" -- "0..*" Presence
+Formateur "0..1" -- "0..*" Presence
+Utilisateur "0..1" -- "0..*" Presence
+
+Apprenant "1" *-- "0..*" Note : obtient >
+Apprenant "1" -- "0..*" Paiement : effectue >
+Paiement "0..1" -- "0..*" Paiement : parent (obligation -> transactions)
+Utilisateur "0..1" -- "0..*" Paiement : enregistre >
+
+Apprenant "1" -- "0..1" Certificat : reçoit >
+Formation "1" -- "0..*" Certificat : atteste <
+
+@enduml
