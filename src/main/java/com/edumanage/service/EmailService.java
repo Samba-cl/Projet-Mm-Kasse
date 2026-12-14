@@ -2,6 +2,7 @@ package com.edumanage.service;
 
 import jakarta.mail.Authenticator;
 import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
 import jakarta.mail.PasswordAuthentication;
 import jakarta.mail.Session;
 import jakarta.mail.Transport;
@@ -19,7 +20,11 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.KeyStore;
 import java.util.Properties;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManagerFactory;
 
 /**
  * Envoi des e-mails par SMTP.
@@ -38,8 +43,13 @@ public final class EmailService {
     private static Properties fileConfig;
 
     public static void envoyerDecisionCandidature(
-            String destinataire, String prenom, String nom,
-            String formation, boolean acceptee, String motif) throws Exception {
+            String destinataire,
+            String prenom,
+            String nom,
+            String formation,
+            boolean acceptee,
+            String motif)
+        throws Exception {
         envoyerDecisionCandidature(destinataire, prenom, nom, formation, acceptee, motif, null, 0);
     }
 
@@ -99,7 +109,7 @@ public final class EmailService {
                 + "<h2 style='color:#1d4ed8'>EduManager</h2><p>" + body
                 + "</p><hr><small>Ce message a été envoyé automatiquement. Merci de ne pas y répondre.</small>"
                 + "</body></html>", "text/html; charset=UTF-8");
-        Transport.send(message);
+        envoyer(message);
     }
 
     /** Envoie au nouvel apprenant ses identifiants de connexion. */
@@ -137,7 +147,7 @@ public final class EmailService {
                 + "<h2 style='color:#1d4ed8'>EduManager</h2><p>" + body
                 + "</p><hr><small>Ce message a été envoyé automatiquement. Merci de ne pas y répondre.</small>"
                 + "</body></html>", "text/html; charset=UTF-8");
-        Transport.send(message);
+        envoyer(message);
     }
 
     /** Envoie à un membre du personnel (gestionnaire…) ses identifiants de connexion. */
@@ -172,7 +182,7 @@ public final class EmailService {
                 + "<h2 style='color:#1d4ed8'>EduManager</h2><p>" + body
                 + "</p><hr><small>Ce message a été envoyé automatiquement. Merci de ne pas y répondre.</small>"
                 + "</body></html>", "text/html; charset=UTF-8");
-        Transport.send(message);
+        envoyer(message);
     }
 
     /** Mot de passe oublié : envoie le mot de passe provisoire qui vient d'être attribué. */
@@ -207,7 +217,7 @@ public final class EmailService {
                 + "<h2 style='color:#1d4ed8'>EduManager</h2><p>" + body
                 + "</p><hr><small>Ce message a été envoyé automatiquement. Merci de ne pas y répondre.</small>"
                 + "</body></html>", "text/html; charset=UTF-8");
-        Transport.send(message);
+        envoyer(message);
     }
 
     private static String montantTexte(double montant) {
@@ -245,7 +255,7 @@ public final class EmailService {
         multipart.addBodyPart(textPart);
         multipart.addBodyPart(attachmentPart);
         message.setContent(multipart);
-        Transport.send(message);
+        envoyer(message);
     }
 
     // ---------------------------------------------------------------- configuration
@@ -255,13 +265,27 @@ public final class EmailService {
         String password = required("EDU_MAIL_PASSWORD", "EDUMANAGE_GMAIL_APP_PASSWORD")
                 .replace(" ", ""); // les mots de passe d'application Google sont affichés avec des espaces
 
+        String host = optional("EDU_MAIL_HOST", "smtp.gmail.com");
+        String port = optional("EDU_MAIL_PORT", "587");
+        // Gmail: STARTTLS sur 587, TLS implicite sur 465. Les deux modes
+        // sont incompatibles ; le port choisi determine le mode SMTP.
+        boolean implicitTls = "465".equals(port);
+
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
-        props.put("mail.smtp.starttls.required", "true");
+        props.put("mail.smtp.ssl.enable", Boolean.toString(implicitTls));
+        props.put("mail.smtp.starttls.enable", Boolean.toString(!implicitTls));
+        props.put("mail.smtp.starttls.required", Boolean.toString(!implicitTls));
+        props.put("mail.smtp.ssl.checkserveridentity", "true");
         props.put("mail.smtp.ssl.protocols", "TLSv1.2 TLSv1.3");
-        props.put("mail.smtp.host", optional("EDU_MAIL_HOST", "smtp.gmail.com"));
-        props.put("mail.smtp.port", optional("EDU_MAIL_PORT", "587"));
+        props.put("mail.smtp.host", host);
+        props.put("mail.smtp.port", port);
+        SSLSocketFactory windowsTrustFactory = windowsTrustSocketFactory();
+        if (windowsTrustFactory != null) {
+            // Utilise les autorités approuvées par Windows (dont le certificat
+            // racine d'un proxy/antivirus TLS installé par l'administrateur).
+            props.put("mail.smtp.ssl.socketFactory", windowsTrustFactory);
+        }
         props.put("mail.smtp.connectiontimeout", "10000");
         props.put("mail.smtp.timeout", "15000");
         props.put("mail.smtp.writetimeout", "15000");
@@ -272,6 +296,43 @@ public final class EmailService {
                 return new PasswordAuthentication(username, password);
             }
         });
+    }
+
+    /** Sur Windows, aligne SMTP sur le magasin de certificats système sans désactiver TLS. */
+    private static SSLSocketFactory windowsTrustSocketFactory() {
+        if (!System.getProperty("os.name", "").toLowerCase(java.util.Locale.ROOT).contains("windows")) {
+            return null;
+        }
+        try {
+            KeyStore windowsRoots = KeyStore.getInstance("Windows-ROOT");
+            windowsRoots.load(null, null);
+            TrustManagerFactory trustManagers = TrustManagerFactory.getInstance(
+                    TrustManagerFactory.getDefaultAlgorithm());
+            trustManagers.init(windowsRoots);
+            SSLContext context = SSLContext.getInstance("TLS");
+            context.init(null, trustManagers.getTrustManagers(), null);
+            return context.getSocketFactory();
+        } catch (Exception e) {
+            // En cas d'indisponibilité du magasin Windows, JavaMail conserve
+            // son magasin JVM standard et sa validation normale des certificats.
+            System.err.println("Magasin de certificats Windows indisponible pour SMTP : " + e.getMessage());
+            return null;
+        }
+    }
+
+    /** Rend visible la cause racine, souvent masquée par le message TLS générique. */
+    private static void envoyer(MimeMessage message) throws MessagingException {
+        try {
+            Transport.send(message);
+        } catch (MessagingException e) {
+            Throwable cause = e;
+            while (cause.getCause() != null && cause.getCause() != cause) {
+                cause = cause.getCause();
+            }
+            String detail = cause.getMessage();
+            if (detail == null || detail.isBlank()) detail = cause.getClass().getSimpleName();
+            throw new MessagingException("Échec de la connexion SMTP sécurisée : " + detail, e);
+        }
     }
 
     private static InternetAddress sender() throws Exception {

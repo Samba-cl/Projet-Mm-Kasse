@@ -54,4 +54,6 @@ Les anciens noms (`EDUMANAGE_GMAIL`, `EDUMANAGE_GMAIL_APP_PASSWORD`, `EDUMANAGE_
 
 ## Autres fournisseurs
 
-Pour un autre fournisseur SMTP, définir `EDU_MAIL_HOST` et `EDU_MAIL_PORT` selon ses paramètres. Le code utilise SMTP avec STARTTLS.
+Pour un autre fournisseur SMTP, définir `EDU_MAIL_HOST` et `EDU_MAIL_PORT` selon ses paramètres. Le port `587` utilise STARTTLS ; le port `465` utilise TLS implicite.
+
+La vérification du certificat du serveur reste activée. Sous Windows, EduManager utilise les autorités de certification approuvées par Windows pour la connexion SMTP. Si un antivirus ou un réseau d'entreprise intercepte TLS, son certificat racine doit être approuvé par Windows ; ne désactivez pas la vérification du certificat.
